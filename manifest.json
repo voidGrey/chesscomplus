@@ -1,7 +1,7 @@
 {
   "name": "Chess.com+",
   "description": "Customize Chess.com with board colors, move highlights, wallpapers, Focus Mode and streaming privacy tools.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "manifest_version": 3,
   "icons": {
     "16": "icon16.png",

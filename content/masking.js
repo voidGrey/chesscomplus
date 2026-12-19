@@ -169,7 +169,9 @@ function applyHiding() {
 
   // Tagline ratings: "(593)" -> "(???)"
   // Self: "Hide my rating" works independently of streamer mode
-  document.querySelectorAll(".cc-user-rating-white").forEach((el) => {
+  document.querySelectorAll(playerRatings).forEach((el) => {
+    // Never overwrite a container that also holds a username or badge.
+    if (el.childElementCount) return;
     const isSelf = classifySide(el) === "self";
     const mask = isSelf ? s.hideSelfRating : s.hideOppRating;
     if (mask) maskText(el, ratingMask);
@@ -237,8 +239,10 @@ function applyHiding() {
   });
 }
 
+// Rating colors and class suffixes vary across board and review layouts.
+const playerRatings = '.cc-user-rating-white, .player-component [class*="rating" i], .player-component [data-test-element*="rating" i]';
 // Observe only while privacy settings are active. Ignore clock text updates.
-const privacyTargets = '[data-test-element="user-tagline-username"], .user-tagline-compact-username, .player-avatar, .cc-user-rating-white, .player-game-over-component, .game-over-stat-card-component';
+const privacyTargets = playerRatings + ', [data-test-element="user-tagline-username"], .user-tagline-compact-username, .player-avatar, .player-game-over-component, .game-over-stat-card-component';
 const hideObserver = new MutationObserver((records) => {
   for (const record of records) {
     const el = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target;

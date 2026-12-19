@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>WAIT</title>
+<link rel="stylesheet" href="../content.css">
+<div class="player-component player-top"><span class="cc-user-rating">(725)</span><span class="clock">10:00</span></div>
+<div class="player-component player-bottom"><span data-test-element="player-rating">(711)</span></div>
+<div class="cc-user-rating-white">(850)</div>
+<div class="game-over-stat-card-component game-over-stat-card-rating"><span class="game-over-stat-card-value">711</span><span class="game-over-stat-card-delta">+8</span></div>
+<script>
+const hideSettings={}, HIDE_KEYS=["hideOppRating","hideSelfRating"];
+document.documentElement.setAttribute("data-cplus-ready","");
+</script>
+<script src="../content/masking.js"></script>
+<script>
+(async()=>{
+ const a=document.querySelector(".player-top span"),b=document.querySelector(".player-bottom span");
+ function check(test,label){if(!test)throw Error(label)}
+ function mode(opp,self){Object.assign(hideSettings,{hideOppRating:opp,hideSelfRating:self});refreshPrivacy()}
+ mode(true,false);
+ check(a.innerText==="(???)" && b.innerText==="(711)" && document.querySelector(".cc-user-rating-white").innerText==="(???)","opponent");
+ mode(false,true);
+ check(a.innerText==="(725)" && b.innerText==="(???)","self");
+ check(document.querySelector(".game-over-stat-card-value").innerText==="???" && !document.querySelector(".game-over-stat-card-delta").offsetWidth,"results");
+ mode(true,true);
+ a.firstChild.data="(1201)";b.textContent="(908)";
+ await new Promise(r=>setTimeout(r,20));
+ check(a.innerText==="(????)" && b.innerText==="(???)","updates");
+ check(document.querySelector(".clock").innerText==="10:00","clock");
+ mode(false,false);
+ check(a.innerText==="(1201)" && b.innerText==="(908)","restore");
+ document.title="PASS";
+})().catch(e=>document.title="FAIL "+e.message);
+</script>
