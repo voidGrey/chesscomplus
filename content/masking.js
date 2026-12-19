@@ -146,26 +146,72 @@ function unmaskAvatar(img) {
 
 // ---------- Application ----------
 
+// Some layouts render names as bare text next to a badge or within a link.
+// Keep the original text node so masking never removes the site's child elements.
+const nameCopies = new WeakMap();
+let maskingCopies = false;
+
+function maskCopy(node, transform) {
+  const old = nameCopies.get(node);
+  const original = old && node.data === old.masked ? old.original : node.data;
+  const masked = transform(original);
+  if (node.data !== masked) node.data = masked;
+  if (original !== masked) nameCopies.set(node, { original, masked });
+  else nameCopies.delete(node);
+}
+
+function maskNameCopies(aliases, settings) {
+  const coach = location.pathname.includes("/play/coach");
+  const analysis = location.pathname.includes("/analysis/");
+  if ((!coach && !analysis && !maskingCopies) || !document.body) return;
+
+  if (!maskingCopies && !settings.streamer && !settings.hideOppName) return;
+  maskingCopies = (coach || analysis) && (settings.streamer || settings.hideOppName);
+
+  if (settings.streamer) {
+    const account = document.querySelector('nav a[href*="/member/"], #sb a[href*="/member/"], [class*="nav" i] a[href*="/member/"]');
+    const username = account?.pathname.split("/member/")[1]?.split("/")[0];
+    if (username && !aliases.has(username.toLowerCase())) {
+      aliases.set(username.toLowerCase(), selfNameFor(username));
+    }
+  }
+
+  const lookup = name => aliases.get(name.toLowerCase()) || name;
+  const title = document.querySelector("title")?.firstChild;
+  if (title && analysis) maskCopy(title, text => text.replace(/[\w-]+/g, lookup));
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const name = node.data.trim();
+    if (!name || (!nameCopies.has(node) && !aliases.has(name.toLowerCase()))) continue;
+    if (node.parentElement.closest("script, style, textarea, [contenteditable], [data-cplus-mask]")) continue;
+    maskCopy(node, text => {
+      const original = text.trim();
+      const alias = lookup(original);
+      return text.replace(original, () => alias);
+    });
+  }
+}
+
 // Applies the current settings to all target elements
 function applyHiding() {
   const s = hideSettings;
 
-  // Usernames: self is masked in streamer mode, opponent via its own toggle.
-  // Two layouts are covered: the standard tagline
-  // ([data-test-element="user-tagline-username"]) and the fullscreen/zen
-  // compact tagline (.user-tagline-compact-username, which has no test id).
-  // Selection is scoped to .player-component so profile pages are untouched.
-  document
-    .querySelectorAll(
-      '.player-component [data-test-element="user-tagline-username"], ' +
-      ".player-component .user-tagline-compact-username"
-    )
-    .forEach((el) => {
-      const isSelf = classifySide(el) === "self";
-      const mask = isSelf ? s.streamer : s.hideOppName;
-      if (mask) maskText(el, isSelf ? selfNameFor : pseudoFor);
-      else unmaskText(el);
-    });
+  // Reuse the same aliases for the board, review table and tab title.
+  const aliases = new Map();
+  document.querySelectorAll(playerNames).forEach(el => {
+    if (!el.textContent.trim()) return;
+    const isSelf = classifySide(el) === "self";
+    if (isSelf ? s.streamer : s.hideOppName) {
+      maskText(el, isSelf ? selfNameFor : pseudoFor);
+      aliases.set(el.dataset.cplusOrig.trim().toLowerCase(), el.dataset.cplusMask);
+    } else {
+      unmaskText(el);
+    }
+  });
+
+  maskNameCopies(aliases, s);
 
   // Tagline ratings: "(593)" -> "(???)"
   // Self: "Hide my rating" works independently of streamer mode
@@ -239,15 +285,17 @@ function applyHiding() {
   });
 }
 
+const playerNames = '.player-component :is([data-test-element="user-tagline-username"], .user-tagline-compact-username)';
 // Rating colors and class suffixes vary across board and review layouts.
 const playerRatings = '.cc-user-rating-white, .player-component [class*="rating" i], .player-component [data-test-element*="rating" i]';
 // Observe only while privacy settings are active. Ignore clock text updates.
-const privacyTargets = playerRatings + ', [data-test-element="user-tagline-username"], .user-tagline-compact-username, .player-avatar, .player-game-over-component, .game-over-stat-card-component';
+const privacyTargets = playerRatings + ', ' + playerNames + ', title, .player-avatar, .player-game-over-component, .game-over-stat-card-component';
 const hideObserver = new MutationObserver((records) => {
   for (const record of records) {
     const el = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target;
     if (record.type === "attributes" && !el.matches("img.cc-avatar-img")) continue;
-    if (record.type !== "attributes" && !el?.closest(privacyTargets) &&
+    if (record.type !== "attributes" && !nameCopies.has(record.target) && !el?.closest(privacyTargets) &&
+        !(maskingCopies && record.type === "childList" && el?.firstChild?.nodeType === Node.TEXT_NODE) &&
         !Array.from(record.addedNodes).some(node => node.nodeType === Node.ELEMENT_NODE)) continue;
     refreshPrivacy();
     break;
