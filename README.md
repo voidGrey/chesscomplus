@@ -1,122 +1,52 @@
 # Chess.com+
 
-**Customize Chess.com your way — board themes, privacy tools and a one-click Streamer Mode.**
+Customize the look of Chess.com and control what appears on stream. This unofficial Manifest V3 extension is independent of Chess.com.
 
-A Manifest V3 browser extension that lets you restyle Chess.com and stay private while playing or streaming.
+[Download the latest release](https://github.com/voidGrey/chesscomplus/releases/latest) · [Installation](#installation) · [Privacy](#privacy)
 
-`🤖 vibe-coded` · Built end-to-end with AI pair-programming — ideas, code, 6-language i18n and all.
+## New in 1.2.0
 
-> **Disclaimer:** Chess.com+ is an unofficial, community-made browser extension. It is not affiliated with, endorsed by, or sponsored by Chess.com.
+Open **Settings+ → Board style** to change highlights and add a wallpaper. **Extra Settings → Masking** now groups opponent aliases and your stream identity into two cards. Live counters show how many names and avatar links you entered. Expand **How it works** for defaults and formatting tips.
 
-![On Chess.com](images/screen_shot_1.png)
+| Board style | Colors | Themes |
+| --- | --- | --- |
+| ![Highlight colors and wallpaper controls](images/screen_shot_1.png) | ![Square, page and button colors with live preview](images/screen_shot_2.png) | ![Board preset menu including Wood and Sky](images/screen_shot_3.png) |
 
-## ✨ Features
+- **Move highlights** recolors the site's standard highlighted squares, including the last move and selected square where supported. **Legal moves** recolors existing dots and capture rings. The extension does not calculate or suggest moves. Use ↺ beside a color to restore the site's styling.
+- **Wallpaper** accepts a PNG, JPEG or WebP up to 10 MB. The browser converts it to WebP and scales the longest side to at most 1920 pixels. Adjust **Dim** for readability. **Remove** reveals the page background again.
+- **Colors** previews board squares, the page background and primary buttons. **Save Theme** saves those four colors together. Move colors and wallpaper stay independent when you switch themes.
 
-### 🎨 Theming
-- Recolor **board squares**, **site background** and **primary buttons** with live animated transitions
-- Ready-made **board themes** (Wood, Sky, Dark Blue +, Rose…) and background palettes
-- Button tones (highlight, shadow, text) are **derived automatically** from any color — dark colors keep visible shadows, light colors get readable text
-- Instant preview in the popup; everything syncs across browsers
+## Focus and streaming
 
-### 🛡️ Privacy (Opponent)
-- **Mask usernames** with your own list of fake names — the same opponent keeps the same fake name for the session
-- **Hide ratings** — shown as `(???)` everywhere, including end-of-game screens
-- **Hide country flags**
-- **Mask avatars** — replace them with a bundled placeholder or your own image URLs
+| Extra Settings → Hiding | Extra Settings → Masking |
+| --- | --- |
+| ![Streamer Mode, two-player masking and Focus Mode](images/screen_shot_4.png) | ![Custom names and avatars for both sides](images/screen_shot_5.png) |
 
-### 📺 Streamer Mode
-- One switch hides **your** username, flag and avatar — with your own **stream name** and **stream avatar**
-- Independent **"Hide my rating"** toggle, applied on the board and in every game-over screen
-- End-of-game rating card and `+8/-8` deltas are masked too
+- **Focus Mode** hides recognized chat, move history and navigation panels on board pages.
+- **Streamer Mode** masks your name, flag and avatar. Enable **Mask both players while streaming** to cover both players' identities and ratings and hide supported game chat. This option takes effect only while Streamer Mode is on.
+- **Masking** accepts comma-separated opponent names, one avatar URL per line, and your own stream name and avatar. Leaving avatar fields empty uses the bundled image.
 
-### Focus and streaming (1.1.0)
-- **Extra Settings → Focus Mode** hides recognized chat, move list and navigation panels on board pages.
-- **Mask both players while streaming** takes effect only with Streamer Mode enabled. It masks both players and game chat regardless of board orientation. Switching it off restores your individual settings.
-- Check your stream preview before going live. Layout changes and other surfaces such as profiles, notifications and browser UI may reveal information.
+Check your preview before going live. Masking changes what is displayed on supported pages. Profiles, notifications, browser UI and unfamiliar Chess.com layouts can still show identifying information.
 
-### 🌐 Interface Languages
-English · Türkçe · 日本語 · 中文（简体）· Русский · Deutsch — with a flag-based language picker. [Add your own language →](#-adding-a-new-language)
+## Installation
 
-## 📸 Screenshots
+1. Download **chesscomplus.zip** from [Releases](https://github.com/voidGrey/chesscomplus/releases) and extract it into a permanent folder.
+2. Open `chrome://extensions`, enable **Developer mode** and click **Load unpacked**.
+3. Select the folder containing `manifest.json`. Pin Chess.com+ and refresh existing Chess.com tabs.
+4. To update an unpacked installation, replace the files in the same folder and click **Reload** on the extension card. Avoid running multiple copies.
 
-| Settings+ | Themes |
-|---|---|
-| Color pickers with live preview | Ready-made board, background and button themes |
-| ![Settings+](images/screen_shot_2.png) | ![Themes](images/screen_shot_3.png) |
+The signed CRX is for browsers that permit off-store packages. Standard Chrome on Windows and macOS generally blocks them. The 1.2.0 CRX uses the same signing key as 1.1.0. Switching installation methods can change the extension ID and settings.
 
-| Extra Settings — Privacy | Extra Settings — Masking |
-|---|---|
-| Opponent toggles, "Hide my rating" and Streamer Mode | Fake names, avatar URLs, stream name & avatar |
-| ![Privacy](images/screen_shot_4.png) | ![Masking](images/screen_shot_5.png) |
+## Privacy
 
-## 🚀 Installation
+The extension requests **storage** and runs on `https://chess.com/*` and `https://www.chess.com/*`. Preferences, themes, aliases and avatar URLs use Chrome sync storage. The wallpaper is saved in local extension storage only. It is applied to the page as an image, so use a picture you are comfortable displaying and exposing to page scripts.
 
-### Option 1 — From a Release
+Language flags load from flagcdn.com. Custom avatar links request images from the hosts you choose. The extension has no analytics service.
 
-On Windows and macOS, Chrome normally blocks off-store CRX installations. Download the release ZIP, extract it and follow Option 2 from step 2. Version 1.1.0 uses a new signing key and installs separately from older CRX builds. Disable the previous copy first.
+## Development
 
-1. Go to the **[Releases](../../releases)** page and download the latest `chesscomplus.crx`
-2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`)
-3. Enable **Developer mode** (top right)
-4. Drag the downloaded `.crx` file onto the extensions page and confirm the installation
-5. Pin **Chess.com+** to your toolbar and open any `chess.com` page
+Load the repository root as an unpacked extension. There is no build step. Popup pages share `popup.css`, `tabs.js` and six dictionaries in `locales/` (English, Turkish, German, Russian, Japanese and Chinese). The popup and content scripts share `board.js` and `board.css` for move indicators and wallpaper settings.
 
-> Chrome may show a warning for extensions installed this way — that is normal for releases not published on the Chrome Web Store. If your browser refuses to install the `.crx`, use Option 2 below.
+Screenshots show the 1.2.0 popup with example settings. Features depend on Chess.com markup and may differ between board layouts.
 
-### Option 2 — From Source (unpacked)
-
-1. Clone or download this repository
-2. Open `chrome://extensions` and enable **Developer mode**
-3. Click **Load unpacked** and select the repository folder
-4. Pin **Chess.com+** to your toolbar and open any `chess.com` page
-
-> After reloading the extension, if clicking the icon does nothing, toggle the extension off/on on the extensions page — a known unpacked-reload quirk.
-
-## 🧭 Usage
-
-- **Settings+** — fine-tune colors; the **reset** button appears only when a value differs from the default
-- **Themes** — one-click presets for board, background and buttons
-- **Extra Settings → Privacy** — per-feature switches for your opponent and yourself
-- **Extra Settings → Masking** — comma-separated fake names, one avatar URL per line, and your stream identity
-
-All settings persist via `chrome.storage.sync` and apply live to open tabs.
-
-## 🌍 Adding a New Language
-
-1. Copy any file in [`locales/`](locales) and rename it with the language code (e.g. `ko.js`); fill in the translations, keep the keys identical to the other files, and set `"flag"` to an ISO country code (e.g. `"kr"`)
-2. Add `<script src="locales/ko.js"></script>` **above** the `i18n.js` line in every HTML page (alphabetically, under `en.js`)
-
-The language picker updates automatically — nothing else to touch.
-
-## 🗂️ Project Structure
-
-```
-├── manifest.json          # MV3 manifest
-├── content/               # Content script (runs on chess.com)
-│   ├── colors.js          #   color conversion tools (hex/rgb/hsl)
-│   ├── masking.js         #   hiding & masking engine + DOM observer
-│   └── main.js            #   state, CSS variables, color animation, events
-├── content.css            # page styles (board, buttons, hide classes)
-├── popup.html/.css/.js    # Settings+ page
-├── themes.html/.js        # Themes page (shared dropdown component)
-├── themes-data.js         # ready-made theme definitions
-├── extra.html/.js         # Extra Settings page (privacy & masking)
-├── shared.js              # helpers shared by popup pages
-├── i18n.js                # translation engine + language picker
-├── locales/               # one dictionary file per language
-└── HiddenAvatar.png       # default avatar mask (replace with your own)
-```
-
-## 🔒 Permissions & Privacy
-
-- Uses only the **`storage`** permission — no network calls, no analytics, no data collection
-- Flag images are fetched from the open-source [flagcdn.com](https://flagcdn.com) (MIT)
-- Everything runs locally; your settings sync through your browser profile
-
-## 🤖 About the Code
-
-This project was **vibe-coded** — designed and built through AI pair-programming sessions rather than hand-written line by line. It is fully open source under the MIT license: read it, fork it, improve it.
-
-## 📄 License
-
-[MIT](LICENSE) — feel free to fork, improve and share.
+Built with AI pair programming. [MIT license](LICENSE).

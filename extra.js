@@ -1,18 +1,6 @@
 // Extra Settings page: opponent hide toggles, streamer mode and masking
 // lists (fake names, avatar URLs).
 
-// --- Sub-tabs ---
-document.querySelectorAll(".subtab").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".subtab").forEach((b) => {
-      b.classList.toggle("is-active", b === btn);
-    });
-    document.querySelectorAll(".panel").forEach((p) => {
-      p.hidden = p.id !== btn.dataset.panel;
-    });
-  });
-});
-
 // --- Boolean toggles ---
 const HIDE_TOGGLES = [
   { input: "focusMode", key: "focusMode" },
@@ -68,6 +56,15 @@ async function init() {
   for (const key of MASK_INPUTS) {
     const el = document.getElementById(key);
     el.value = saved[key] || "";
+    const count = document.getElementById(key + "Count");
+    if (count) {
+      const separator = key === "pseudoNames" ? "," : "\n";
+      const updateCount = () => {
+        count.value = el.value.split(separator).filter(item => item.trim()).length;
+      };
+      updateCount();
+      el.addEventListener("input", updateCount);
+    }
     el.addEventListener("input", () => {
       clearTimeout(pending.get(key));
       pending.set(key, setTimeout(() => save(key, el), SAVE_DELAY));

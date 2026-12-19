@@ -122,32 +122,39 @@
     </section>
 
     <section class="panel" id="pseudoPanel" role="tabpanel" hidden>
-      <section class="field">
-        <h2 class="field-label" data-i18n="extra.fakeNamesLabel">Fake names for opponent</h2>
+      <section class="mask-card">
+        <h2>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l9 2 9-2v6c0 7-6 7-9 3-3 4-9 4-9-3zM7 11l2 1m6 0 2-1"/></svg>
+          <span data-i18n="extra.opponent"></span>
+        </h2>
+        <label for="pseudoNames"><span data-i18n="extra.fakeNamesLabel"></span><output id="pseudoNamesCount" for="pseudoNames"></output></label>
         <input class="mask-input" type="text" id="pseudoNames" spellcheck="false"
                data-i18n-placeholder="extra.fakeNamesPlaceholder" placeholder="E.g. HiddenFoe, AnonPlayer, ???">
-        <p class="mask-hint" data-i18n="extra.fakeNamesHint">Separate with commas. If left empty, ###SecretUser### is used. The same opponent keeps the same fake name for the session.</p>
-      </section>
-
-      <section class="field">
-        <h2 class="field-label" data-i18n="extra.avatarUrlsLabel">Avatar URLs for opponent</h2>
+        <label for="avatarUrls"><span data-i18n="extra.avatarUrlsLabel"></span><output id="avatarUrlsCount" for="avatarUrls"></output></label>
         <textarea class="mask-input" id="avatarUrls" rows="2" spellcheck="false"
                   placeholder="https://example.com/avatar1.png&#10;https://example.com/avatar2.png"></textarea>
-        <p class="mask-hint" data-i18n="extra.avatarUrlsHint">One URL per line. If left empty, the bundled HiddenAvatar.png is used (you can replace the file with your own image).</p>
+        <details>
+          <summary data-i18n="extra.help"></summary>
+          <p class="mask-hint" data-i18n="extra.fakeNamesHint">Separate with commas. If left empty, ###SecretUser### is used. The same opponent keeps the same fake name for the session.</p>
+          <p class="mask-hint" data-i18n="extra.avatarUrlsHint">One URL per line. If left empty, the bundled HiddenAvatar.png is used (you can replace the file with your own image).</p>
+        </details>
       </section>
-
-      <section class="field">
-        <h2 class="field-label" data-i18n="extra.selfNameLabel">Your stream name</h2>
+      <section class="mask-card">
+        <h2>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v12H4zM8 21h8M12 17v4M10 9l5 2-5 2z"/></svg>
+          <span data-i18n="extra.streamerMode"></span>
+        </h2>
+        <label for="selfName"><span data-i18n="extra.selfNameLabel"></span></label>
         <input class="mask-input" type="text" id="selfName" spellcheck="false"
                data-i18n-placeholder="extra.selfNamePlaceholder" placeholder="E.g. MysticPlayer">
-        <p class="mask-hint" data-i18n="extra.selfNameHint">Shown instead of your username while Streamer Mode is on. If left empty, the opponent list is used.</p>
-      </section>
-
-      <section class="field">
-        <h2 class="field-label" data-i18n="extra.selfAvatarLabel">Your stream avatar</h2>
+        <label for="selfAvatarUrl"><span data-i18n="extra.selfAvatarLabel"></span></label>
         <input class="mask-input" type="text" id="selfAvatarUrl" spellcheck="false"
                data-i18n-placeholder="extra.selfAvatarPlaceholder" placeholder="https://example.com/my-avatar.png">
-        <p class="mask-hint" data-i18n="extra.selfAvatarHint">Shown instead of your avatar while Streamer Mode is on. If left empty, the opponent avatar setting is used.</p>
+        <details>
+          <summary data-i18n="extra.help"></summary>
+          <p class="mask-hint" data-i18n="extra.selfNameHint">Shown instead of your username while Streamer Mode is on. If left empty, the opponent list is used.</p>
+          <p class="mask-hint" data-i18n="extra.selfAvatarHint">Shown instead of your avatar while Streamer Mode is on. If left empty, the opponent avatar setting is used.</p>
+        </details>
       </section>
     </section>
   </main>

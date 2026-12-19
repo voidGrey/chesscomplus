@@ -194,3 +194,22 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "sync" && Object.keys(changes).some(key =>
     KEYS.includes(key) || HIDE_KEYS.includes(key) || MODE_KEYS.includes(key) || MASK_DATA_KEYS.includes(key))) load();
 });
+
+async function loadBoard() {
+  paintBoard(root, await chrome.storage.sync.get(BOARD_DEFAULTS));
+}
+function boardLoadError(err) {
+  console.error("Could not load board appearance:", err);
+}
+loadBoard().catch(boardLoadError);
+chrome.storage.local.get(WALLPAPER_KEY)
+  .then(data => paintWallpaper(root, data[WALLPAPER_KEY]))
+  .catch(boardLoadError);
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes[WALLPAPER_KEY]) {
+    paintWallpaper(root, changes[WALLPAPER_KEY].newValue);
+  }
+  if (area === "sync" && Object.keys(BOARD_DEFAULTS).some(key => key in changes)) {
+    loadBoard().catch(boardLoadError);
+  }
+});

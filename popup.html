@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chess.com+</title>
   <link rel="stylesheet" href="popup.css">
-<base target="_blank">
-<base target="_blank">
+  <link rel="stylesheet" href="board.css">
 </head>
 <body>
   <main>
@@ -19,6 +18,11 @@
       <select class="lang-select" id="langSelect"></select>
     </header>
 
+    <div class="subtabs" role="tablist">
+      <button class="subtab is-active" role="tab" aria-selected="true" data-panel="colorPanel" data-i18n="style.colors">Colors</button>
+      <button class="subtab" role="tab" aria-selected="false" data-panel="stylePanel" data-i18n="style.board">Board style</button>
+    </div>
+    <section class="panel" id="colorPanel" role="tabpanel">
     <div class="preview" id="preview" aria-hidden="true">
       <div class="preview-board"></div>
       <button class="preview-button" type="button" tabindex="-1" aria-hidden="true">Play</button>
@@ -81,6 +85,30 @@
       <button class="save-theme-button" type="button" id="saveTheme" data-i18n="popup.saveTheme" disabled>Save Theme</button>
     </div>
     <p class="save-theme-warning" id="saveThemeWarning" role="alert" hidden></p>
+    </section>
+    <section class="panel" id="stylePanel" role="tabpanel" hidden>
+      <fieldset id="appearance" disabled>
+        <div id="boardPreview" aria-hidden="true"><div class="board"></div></div>
+        <div>
+          <label for="moveTint" data-i18n="style.moveTint"></label>
+          <input type="color" id="moveTint" value="#ffd24a">
+          <button aria-describedby="moveTint" data-reset="moveTint" data-i18n-aria-label="style.reset">↺</button>
+        </div>
+        <div>
+          <label for="hintTint" data-i18n="style.hintTint"></label>
+          <input type="color" id="hintTint" value="#13606c">
+          <button aria-describedby="hintTint" data-reset="hintTint" data-i18n-aria-label="style.reset">↺</button>
+        </div>
+        <div>
+          <span data-i18n="style.wall"></span>
+          <label class="upload"><span data-i18n="style.choose"></span><input type="file" id="wallpaper" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="removeImage" data-i18n="style.remove"></button>
+        </div>
+        <label><span data-i18n="style.dim"></span><input type="range" id="wallpaperDim" min="0" max="100" value="45"><output id="dimValue" for="wallpaperDim"></output></label>
+        <p class="mask-hint" data-i18n="style.local"></p>
+      </fieldset>
+      <p id="boardError" hidden role="alert" data-i18n="style.error"></p>
+    </section>
   </main>
 
   <nav class="tabs" id="tabs" data-i18n-aria-label="tabs.aria" aria-label="Pages"></nav>
@@ -94,6 +122,8 @@
   <script src="locales/zh.js"></script>
   <script src="i18n.js"></script>
   <script src="tabs.js"></script>
+  <script src="board.js"></script>
+  <script src="appearance.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

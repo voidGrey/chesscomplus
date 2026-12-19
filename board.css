@@ -1,0 +1,15 @@
+/* Shared board decorations. Keep the site's positions, drag targets and animation. */
+html[data-cplus-wallpaper] body, #boardPreview[data-cplus-wallpaper] {
+  --cplus-shade: rgb(0 0 0 / var(--cplus-dim));
+  background-image: linear-gradient(var(--cplus-shade), var(--cplus-shade)), var(--cplus-wallpaper) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+html[data-cplus-wallpaper] body { background-attachment: fixed !important; }
+html[data-cplus-movetint] :is(wc-chess-board, chess-board, .board) .highlight:not(.custom) {
+  background-color: var(--cplus-moveTint) !important;
+}
+html[data-cplus-hinttint] :is(wc-chess-board, chess-board, .board) .hint { background-color: var(--cplus-hintTint) !important; }
+html[data-cplus-hinttint] :is(wc-chess-board, chess-board, .board) .capture-hint {
+  border-color: var(--cplus-hintTint) !important;
+}

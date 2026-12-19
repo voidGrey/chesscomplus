@@ -40,3 +40,15 @@ if (typeof i18nReady !== "undefined") {
 } else {
   renderTabs();
 }
+// --- Sub-tabs ---
+document.querySelectorAll(".subtab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".subtab").forEach((b) => {
+      b.setAttribute("aria-selected", String(b === btn));
+      b.classList.toggle("is-active", b === btn);
+    });
+    document.querySelectorAll(".panel").forEach((p) => {
+      p.hidden = p.id !== btn.dataset.panel;
+    });
+  });
+});

@@ -1,7 +1,7 @@
 {
   "name": "Chess.com+",
-  "description": "Chess.com themes & colors, opponent masking with fake names, and Focus Mode and Streamer Mode. Multi-language, synced settings.",
-  "version": "1.1.0",
+  "description": "Customize Chess.com with board colors, move highlights, wallpapers, Focus Mode and streaming privacy tools.",
+  "version": "1.2.0",
   "manifest_version": 3,
   "icons": {
     "16": "icon16.png",
@@ -28,9 +28,11 @@
         "https://chess.com/*"
       ],
       "css": [
-        "content.css"
+        "content.css",
+        "board.css"
       ],
       "js": [
+        "board.js",
         "content/colors.js",
         "content/masking.js",
         "content/main.js"
