@@ -161,22 +161,18 @@ function load() {
     colors = stored;
     for (const key of HIDE_KEYS) hideSettings[key] = Boolean(stored[key]);
     for (const key of MASK_DATA_KEYS) {
-      // Safely ignores incorrectly stored boolean values from the past
-      hideSettings[key] = typeof stored[key] === "string" ? stored[key] : "";
+      const value = typeof stored[key] === "string" ? stored[key] : "";
+      if (hideSettings[key] !== value) {
+        if (key === "pseudoNames") pseudoMap.clear();
+        if (key === "avatarUrls") avatarMap.clear();
+        hideSettings[key] = value;
+      }
     }
-    // Operations requiring document.body run once the DOM is ready
-    if (document.body) {
-      applyColors();
-      applyHiding();
-      startHideObserver();
-    } else {
-      document.addEventListener("DOMContentLoaded", () => {
-        applyColors();
-        applyHiding();
-        startHideObserver();
-      }, { once: true });
-    }
-  });
+    refreshPrivacy();
+    root.setAttribute("data-cplus-ready", "");
+    if (document.body) applyColors();
+    else document.addEventListener("DOMContentLoaded", applyColors, { once: true });
+  }).catch(err => console.error("Could not initialize Chess.com+ settings:", err));
 }
 
 load();
@@ -187,16 +183,10 @@ chrome.runtime.onMessage.addListener((msg) => {
     colors = { ...colors, [msg.key]: msg.value };
     applyColors();
   }
-  if (msg && msg.type === "hide" && (HIDE_KEYS.includes(msg.key) || MASK_DATA_KEYS.includes(msg.key))) {
-    // If a list changed, drop the old name/avatar assignments so they are redealt
-    if (msg.key === "pseudoNames") pseudoMap.clear();
-    if (msg.key === "avatarUrls") avatarMap.clear();
-    hideSettings[msg.key] = msg.value;
-    applyHiding();
-  }
 });
 
-// Changes saved in another tab or in the popup
+// Use the same update path in every tab.
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "sync") load();
+  if (area === "sync" && Object.keys(changes).some(key =>
+    KEYS.includes(key) || HIDE_KEYS.includes(key) || MASK_DATA_KEYS.includes(key))) load();
 });

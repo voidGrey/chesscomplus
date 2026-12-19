@@ -8,6 +8,7 @@
 // ============================================================
 
 (globalThis.CPLUS_LOCALES = globalThis.CPLUS_LOCALES || {})["ja"] = {
+    "privacy.saveError": "プライバシー設定を保存できませんでした。もう一度お試しください。",
     langName: "日本語",
     flag: "jp",
 

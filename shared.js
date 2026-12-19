@@ -149,27 +149,3 @@ async function removeCustomTheme(id) {
     console.warn("Could not delete theme:", err);
   }
 }
-
-// ---------- Hide settings ----------
-
-// Stores a toggle/text value; an empty value (false, "") removes the entry
-async function saveHide(key, value) {
-  try {
-    if (value) await chrome.storage.sync.set({ [key]: value });
-    else await chrome.storage.sync.remove(key);
-  } catch (err) {
-    console.warn("Could not save:", err);
-  }
-}
-
-// Sends an instant hide message to the active tab's content script
-async function sendHideLive(key, value) {
-  try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (tab) {
-      await chrome.tabs.sendMessage(tab.id, { type: "hide", key, value });
-    }
-  } catch {
-    // If the active tab is not Chess.com there is no content script; that is fine
-  }
-}

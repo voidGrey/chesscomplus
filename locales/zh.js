@@ -8,6 +8,7 @@
 // ============================================================
 
 (globalThis.CPLUS_LOCALES = globalThis.CPLUS_LOCALES || {})["zh"] = {
+    "privacy.saveError": "无法保存隐私设置，请重试。",
     langName: "中文（简体）",
     flag: "cn",
 

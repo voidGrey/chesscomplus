@@ -40,12 +40,13 @@ function maskText(el, maskFn) {
   if (el.dataset.cplusOrig === undefined) {
     el.dataset.cplusOrig = current;
   } else {
-    const knownMasked = maskFn(el.dataset.cplusOrig);
+    const knownMasked = el.dataset.cplusMask;
     if (current !== el.dataset.cplusOrig && current !== knownMasked) {
       el.dataset.cplusOrig = current;
     }
   }
   const masked = maskFn(el.dataset.cplusOrig);
+  el.dataset.cplusMask = masked;
   if (current !== masked) el.textContent = masked;
 }
 
@@ -53,6 +54,7 @@ function unmaskText(el) {
   if (el.dataset.cplusOrig !== undefined) {
     el.textContent = el.dataset.cplusOrig;
     delete el.dataset.cplusOrig;
+    delete el.dataset.cplusMask;
   }
 }
 
@@ -115,7 +117,7 @@ function maskAvatar(img, resolveMask) {
     img.dataset.cplusOrigSrcset = img.getAttribute("srcset") || "";
     img.dataset.cplusOrigAlt = img.getAttribute("alt") || "";
   } else {
-    const knownMasked = resolveMask(img.dataset.cplusOrigSrc);
+    const knownMasked = img.dataset.cplusMask;
     if (currentSrc !== img.dataset.cplusOrigSrc && currentSrc !== knownMasked) {
       // If the site refreshed the avatar, store the new real value
       img.dataset.cplusOrigSrc = currentSrc;
@@ -123,9 +125,12 @@ function maskAvatar(img, resolveMask) {
     }
   }
   const target = resolveMask(img.dataset.cplusOrigSrc);
+  if (img.hasAttribute("srcset")) img.dataset.cplusOrigSrcset = img.getAttribute("srcset");
+  if (img.alt) img.dataset.cplusOrigAlt = img.alt;
+  img.dataset.cplusMask = target;
   if (currentSrc !== target) img.src = target;
   img.removeAttribute("srcset");
-  img.alt = "";
+  if (img.alt) img.alt = "";
 }
 
 function unmaskAvatar(img) {
@@ -133,6 +138,7 @@ function unmaskAvatar(img) {
   img.src = img.dataset.cplusOrigSrc;
   if (img.dataset.cplusOrigSrcset) img.setAttribute("srcset", img.dataset.cplusOrigSrcset);
   if (img.dataset.cplusOrigAlt) img.alt = img.dataset.cplusOrigAlt;
+  delete img.dataset.cplusMask;
   delete img.dataset.cplusOrigSrc;
   delete img.dataset.cplusOrigSrcset;
   delete img.dataset.cplusOrigAlt;
@@ -231,29 +237,29 @@ function applyHiding() {
   });
 }
 
-// ---------- DOM observer ----------
+// Observe only while privacy settings are active. Ignore clock text updates.
+const privacyTargets = '[data-test-element="user-tagline-username"], .user-tagline-compact-username, .player-avatar, .cc-user-rating-white, .player-game-over-component, .game-over-stat-card-component';
+const hideObserver = new MutationObserver((records) => {
+  for (const record of records) {
+    const el = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target;
+    if (record.type === "attributes" && !el.matches("img.cc-avatar-img")) continue;
+    if (record.type !== "attributes" && !el?.closest(privacyTargets) &&
+        !Array.from(record.addedNodes).some(node => node.nodeType === Node.ELEMENT_NODE)) continue;
+    refreshPrivacy();
+    break;
+  }
+});
 
-// Chess.com is a single-page app: masking is kept across DOM changes such
-// as moves, new opponents, live updates and end-of-game rating changes.
-// Text (characterData) changes are also observed; the no-op guard inside
-// maskText/maskAvatar keeps these triggers from looping.
-let hideObserverStarted = false;
-let hideRaf = null;
-
-function scheduleHiding() {
-  if (hideRaf !== null) return;
-  hideRaf = requestAnimationFrame(() => {
-    hideRaf = null;
-    applyHiding();
-  });
-}
-
-function startHideObserver() {
-  if (hideObserverStarted || !document.body) return;
-  hideObserverStarted = true;
-  new MutationObserver(scheduleHiding).observe(document.body, {
-    childList: true,
-    characterData: true,
-    subtree: true,
-  });
+let maskingActive = false;
+function refreshPrivacy() {
+  const enabled = HIDE_KEYS.some(key => hideSettings[key]);
+  hideObserver.disconnect();
+  if (enabled || maskingActive) applyHiding();
+  maskingActive = enabled;
+  if (enabled) {
+    hideObserver.observe(document.documentElement, {
+      subtree: true, childList: true, characterData: true,
+      attributeFilter: ["src", "srcset", "alt"],
+    });
+  }
 }

@@ -29,31 +29,64 @@ const MASK_INPUTS = ["pseudoNames", "avatarUrls", "selfName", "selfAvatarUrl"];
 const SAVE_DELAY = 400; // ms
 
 async function init() {
+  const error = document.getElementById("saveError");
+  const failed = new Set();
+  const pending = new Map();
   const saved = await chrome.storage.sync.get(
-    HIDE_TOGGLES.map((t) => t.key).concat(MASK_INPUTS)
+    HIDE_TOGGLES.map(t => t.key).concat(MASK_INPUTS)
   );
+
+  async function save(key, el) {
+    clearTimeout(pending.get(key));
+    pending.delete(key);
+    const toggle = el.type === "checkbox";
+    const value = toggle ? el.checked : el.value;
+    if (toggle) el.disabled = true;
+    try {
+      if (value) await chrome.storage.sync.set({ [key]: value });
+      else await chrome.storage.sync.remove(key);
+      failed.delete(key);
+    } catch (err) {
+      console.warn("Could not save privacy setting:", err);
+      if (toggle) el.checked = !value;
+      failed.add(key);
+      error.textContent = t("privacy.saveError");
+    } finally {
+      if (toggle) el.disabled = false;
+      error.hidden = !failed.size;
+    }
+  }
 
   for (const { input, key } of HIDE_TOGGLES) {
     const toggle = document.getElementById(input);
     toggle.checked = Boolean(saved[key]);
-    toggle.addEventListener("change", async () => {
-      await saveHide(key, toggle.checked);
-      sendHideLive(key, toggle.checked);
-    });
+    toggle.addEventListener("change", () => save(key, toggle));
   }
 
   for (const key of MASK_INPUTS) {
     const el = document.getElementById(key);
     el.value = saved[key] || "";
-    let saveTimer;
     el.addEventListener("input", () => {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(async () => {
-        await saveHide(key, el.value); // an empty value removes the stored entry
-        sendHideLive(key, el.value);
-      }, SAVE_DELAY);
+      clearTimeout(pending.get(key));
+      pending.set(key, setTimeout(() => save(key, el), SAVE_DELAY));
+    });
+    el.addEventListener("change", () => {
+      if (pending.has(key)) save(key, el);
     });
   }
+
+  function flush() {
+    for (const key of pending.keys()) save(key, document.getElementById(key));
+  }
+  window.addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) flush();
+  });
 }
 
-init();
+init().catch(err => {
+  console.error("Could not load privacy settings:", err);
+  const error = document.getElementById("saveError");
+  error.textContent = t("privacy.saveError");
+  error.hidden = false;
+});

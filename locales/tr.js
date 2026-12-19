@@ -8,6 +8,7 @@
 // ============================================================
 
 (globalThis.CPLUS_LOCALES = globalThis.CPLUS_LOCALES || {})["tr"] = {
+    "privacy.saveError": "Gizlilik ayarları kaydedilemedi. Tekrar deneyin.",
     langName: "Türkçe",
     flag: "tr",
 

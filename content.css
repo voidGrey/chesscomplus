@@ -50,3 +50,10 @@ html[data-cplus-button] .cc-bg-primary {
    -hidden-name yer tutar (düzen bozulmaz), -hidden tamamen kaldırır. */
 .cplus-hidden-name { visibility: hidden !important; }
 .cplus-hidden { display: none !important; }
+
+/* Keep player details out of the first paint until settings arrive. */
+html:not([data-cplus-ready]) :is(.player-component, .player-game-over-component,
+  .game-over-stat-card-component, .league-score-component, .cc-user-rating-white,
+  .cc-country-flag-component, .player-avatar) {
+  visibility: hidden !important;
+}

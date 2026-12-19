@@ -8,6 +8,7 @@
 // ============================================================
 
 (globalThis.CPLUS_LOCALES = globalThis.CPLUS_LOCALES || {})["en"] = {
+    "privacy.saveError": "Could not save privacy settings. Please try again.",
     langName: "English",
     flag: "gb",
 

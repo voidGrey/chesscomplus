@@ -8,6 +8,7 @@
 // ============================================================
 
 (globalThis.CPLUS_LOCALES = globalThis.CPLUS_LOCALES || {})["de"] = {
+    "privacy.saveError": "Datenschutzeinstellungen konnten nicht gespeichert werden. Bitte erneut versuchen.",
     langName: "Deutsch",
     flag: "de",
 
