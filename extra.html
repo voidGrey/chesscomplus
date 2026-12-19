@@ -129,14 +129,15 @@
         </h2>
         <label for="pseudoNames"><span data-i18n="extra.fakeNamesLabel"></span><output id="pseudoNamesCount" for="pseudoNames"></output></label>
         <input class="mask-input" type="text" id="pseudoNames" spellcheck="false"
-               data-i18n-placeholder="extra.fakeNamesPlaceholder" placeholder="E.g. HiddenFoe, AnonPlayer, ???">
+               data-i18n-placeholder="extra.fakeNamesPlaceholder" placeholder="Name + Enter">
+        <div class="mask-list" id="pseudoNamesList"></div>
         <label for="avatarUrls"><span data-i18n="extra.avatarUrlsLabel"></span><output id="avatarUrlsCount" for="avatarUrls"></output></label>
-        <textarea class="mask-input" id="avatarUrls" rows="2" spellcheck="false"
-                  placeholder="https://example.com/avatar1.png&#10;https://example.com/avatar2.png"></textarea>
+        <input class="mask-input" type="url" id="avatarUrls" spellcheck="false" placeholder="https://…  ↵">
+        <div class="mask-list" id="avatarUrlsList"></div>
         <details>
           <summary data-i18n="extra.help"></summary>
-          <p class="mask-hint" data-i18n="extra.fakeNamesHint">Separate with commas. If left empty, ###SecretUser### is used. The same opponent keeps the same fake name for the session.</p>
-          <p class="mask-hint" data-i18n="extra.avatarUrlsHint">One URL per line. If left empty, the bundled HiddenAvatar.png is used (you can replace the file with your own image).</p>
+          <p class="mask-hint" data-i18n="extra.fakeNamesHint"></p>
+          <p class="mask-hint" data-i18n="extra.avatarUrlsHint"></p>
         </details>
       </section>
       <section class="mask-card">

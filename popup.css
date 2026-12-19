@@ -769,3 +769,18 @@ input[type="color"] { width: 28px; height: 28px; }
 .mask-card details { font-size: 11px; color: #bac2ba; margin-top: 8px; }
 .mask-card summary { cursor: pointer; }
 .mask-card .mask-hint { color: #bac2ba; }
+
+.mask-list:not(:empty) { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.mask-list button {
+  cursor: pointer; border: 1px solid #81b64c45; border-radius: 20px;
+  padding: 4px 9px; font-weight: 600; line-height: 16px; font-family: inherit; font-size: 11px;
+  color: #c5ea9f; background: #81b64c1c; max-width: 100%; overflow-wrap: anywhere;
+  transition: background-color .15s, color .15s;
+}
+.avatar-tile { position: relative; margin: 4px 5px 0 0; }
+.avatar-tile img { display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.avatar-tile button {
+  position: absolute; right: -5px; top: -5px; width: 20px; height: 20px; padding: 0;
+  background: #454946; color: white; border: 2px solid var(--surface); font: bold 15px/16px Arial;
+}
+.mask-list button:is(:hover, :focus-visible) { background: #be303b; color: white; border-color: #ff6974; }

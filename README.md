@@ -24,7 +24,7 @@ Open **Settings+ → Board style** to change highlights and add a wallpaper. **E
 
 - **Focus Mode** hides recognized chat, move history and navigation panels on board pages.
 - **Streamer Mode** masks your name, flag and avatar. Enable **Mask both players while streaming** to cover both players' identities and ratings and hide supported game chat. This option takes effect only while Streamer Mode is on.
-- **Masking** accepts comma-separated opponent names, one avatar URL per line, and your own stream name and avatar. Leaving avatar fields empty uses the bundled image.
+- **Masking** lets you add an alias or image URL with Enter. Click an alias to delete it or use × on a thumbnail. Your stream name and avatar stay separate. Empty avatar lists use the bundled image.
 
 Check your preview before going live. Masking changes what is displayed on supported pages. Profiles, notifications, browser UI and unfamiliar Chess.com layouts can still show identifying information.
 
@@ -41,7 +41,7 @@ The signed CRX is for browsers that permit off-store packages. Standard Chrome o
 
 The extension requests **storage** and runs on `https://chess.com/*` and `https://www.chess.com/*`. Preferences, themes, aliases and avatar URLs use Chrome sync storage. The wallpaper is saved in local extension storage only. It is applied to the page as an image, so use a picture you are comfortable displaying and exposing to page scripts.
 
-Language flags load from flagcdn.com. Custom avatar links request images from the hosts you choose. The extension has no analytics service.
+Language flags load from flagcdn.com. Avatar thumbnails and custom avatars request images from the hosts you choose. The extension has no analytics service.
 
 ## Development
 
