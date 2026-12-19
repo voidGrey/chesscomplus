@@ -1,7 +1,7 @@
 {
   "name": "Chess.com+",
-  "description": "Chess.com themes & colors, opponent masking with fake names, and one-click Streamer Mode. Multi-language, synced settings.",
-  "version": "1.0.3",
+  "description": "Chess.com themes & colors, opponent masking with fake names, and Focus Mode and Streamer Mode. Multi-language, synced settings.",
+  "version": "1.1.0",
   "manifest_version": 3,
   "icons": {
     "16": "icon16.png",

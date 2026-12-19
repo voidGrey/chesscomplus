@@ -34,6 +34,7 @@ const HIDE_KEYS = [
   "streamer", "hideSelfRating",
 ];
 // Masking data (text): opponent lists + the user's own streamer values
+const MODE_KEYS = ["focusMode", "maskBoth"];
 const MASK_DATA_KEYS = ["pseudoNames", "avatarUrls", "selfName", "selfAvatarUrl"];
 
 let colors = {};       // current color values from storage; absent = default
@@ -157,9 +158,12 @@ function applyColors() {
 // ---------- Source events ----------
 
 function load() {
-  chrome.storage.sync.get([...KEYS, ...HIDE_KEYS, ...MASK_DATA_KEYS]).then((stored) => {
+  chrome.storage.sync.get([...KEYS, ...HIDE_KEYS, ...MODE_KEYS, ...MASK_DATA_KEYS]).then((stored) => {
     colors = stored;
-    for (const key of HIDE_KEYS) hideSettings[key] = Boolean(stored[key]);
+    const both = Boolean(stored.streamer && stored.maskBoth);
+    for (const key of HIDE_KEYS) hideSettings[key] = both || Boolean(stored[key]);
+    root.toggleAttribute("data-cplus-focus", Boolean(stored.focusMode));
+    root.toggleAttribute("data-cplus-both", both);
     for (const key of MASK_DATA_KEYS) {
       const value = typeof stored[key] === "string" ? stored[key] : "";
       if (hideSettings[key] !== value) {
@@ -188,5 +192,5 @@ chrome.runtime.onMessage.addListener((msg) => {
 // Use the same update path in every tab.
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "sync" && Object.keys(changes).some(key =>
-    KEYS.includes(key) || HIDE_KEYS.includes(key) || MASK_DATA_KEYS.includes(key))) load();
+    KEYS.includes(key) || HIDE_KEYS.includes(key) || MODE_KEYS.includes(key) || MASK_DATA_KEYS.includes(key))) load();
 });

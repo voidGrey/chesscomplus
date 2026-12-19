@@ -29,6 +29,11 @@ A Manifest V3 browser extension that lets you restyle Chess.com and stay private
 - Independent **"Hide my rating"** toggle, applied on the board and in every game-over screen
 - End-of-game rating card and `+8/-8` deltas are masked too
 
+### Focus and streaming (1.1.0)
+- **Extra Settings → Focus Mode** hides recognized chat, move list and navigation panels on board pages.
+- **Mask both players while streaming** takes effect only with Streamer Mode enabled. It masks both players and game chat regardless of board orientation. Switching it off restores your individual settings.
+- Check your stream preview before going live. Layout changes and other surfaces such as profiles, notifications and browser UI may reveal information.
+
 ### 🌐 Interface Languages
 English · Türkçe · 日本語 · 中文（简体）· Русский · Deutsch — with a flag-based language picker. [Add your own language →](#-adding-a-new-language)
 
@@ -46,7 +51,9 @@ English · Türkçe · 日本語 · 中文（简体）· Русский · Deuts
 
 ## 🚀 Installation
 
-### Option 1 — From a Release (recommended)
+### Option 1 — From a Release
+
+On Windows and macOS, Chrome normally blocks off-store CRX installations. Download the release ZIP, extract it and follow Option 2 from step 2. Version 1.1.0 uses a new signing key and installs separately from older CRX builds. Disable the previous copy first.
 
 1. Go to the **[Releases](../../releases)** page and download the latest `chesscomplus.crx`
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`)

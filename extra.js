@@ -15,6 +15,8 @@ document.querySelectorAll(".subtab").forEach((btn) => {
 
 // --- Boolean toggles ---
 const HIDE_TOGGLES = [
+  { input: "focusMode", key: "focusMode" },
+  { input: "maskBoth", key: "maskBoth" },
   { input: "hideOppName",   key: "hideOppName" },
   { input: "hideOppRating", key: "hideOppRating" },
   { input: "hideOppFlag",   key: "hideOppFlag" },

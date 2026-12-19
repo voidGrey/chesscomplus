@@ -57,3 +57,11 @@ html:not([data-cplus-ready]) :is(.player-component, .player-game-over-component,
   .cc-country-flag-component, .player-avatar) {
   visibility: hidden !important;
 }
+
+/* Limit distractions only on pages with a chessboard. Keep game actions intact. */
+html:is([data-cplus-focus], [data-cplus-both], :not([data-cplus-ready])):has(wc-chess-board, chess-board, .board)
+  :is(.game-chat-component, .chat-component, .chat-room-component, .chat-messages-container, [data-cy="game-chat"]),
+html[data-cplus-focus]:has(wc-chess-board, chess-board, .board)
+  :is(.move-list-component, .vertical-move-list-component, wc-move-list, .play-controller-moveList, #sb, .nav-component) {
+  display: none !important;
+}
